@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="numeric"
+       default-locale="en-US">
+
+  <info>
+    <title>Custom Vancouver (6 Authors et al., Index Medicus)</title>
+    <id>http://www.zotero.org/styles/custom-vancouver-6-authors-etal-index-medicus</id>
+    <link href="http://www.zotero.org/styles/vancouver" rel="independent-parent"/>
+    <author>
+      <name>Custom</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <summary>Vancouver style with up to six authors, et al. after six, Index Medicus abbreviations</summary>
+    <updated>2026-01-28</updated>
+  </info>
+
+  <!-- ==================== -->
+  <!-- IN-TEXT CITATIONS -->
+  <!-- ==================== -->
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout>
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- ==================== -->
+  <!-- BIBLIOGRAPHY -->
+  <!-- ==================== -->
+  <bibliography et-al-min="7" et-al-use-first="6">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=" ">
+        <names variable="author">
+          <name initialize-with="" delimiter=", "/>
+          <et-al font-style="italic"/>
+        </names>
+        <text variable="title"/>
+        <choose>
+          <if type="article-journal">
+            <group delimiter=" ">
+              <text variable="container-title" form="short"/>
+              <group delimiter=";">
+                <date variable="issued">
+                  <date-part name="year"/>
+                </date>
+                <group delimiter=":">
+                  <text variable="volume"/>
+                  <text variable="page"/>
+                </group>
+              </group>
+            </group>
+          </if>
+
+          <else-if type="article-journal" variable="status">
+            <group delimiter=" ">
+              <text variable="container-title" form="short"/>
+              <text term="in press" prefix="(" suffix=")"/>
+            </group>
+          </else-if>
+
+          <else-if type="book">
+            <group delimiter=". ">
+              <text variable="publisher"/>
+              <group delimiter=", ">
+                <text variable="publisher-place"/>
+                <date variable="issued">
+                  <date-part name="year"/>
+                </date>
+              </group>
+            </group>
+          </else-if>
+
+          <else-if type="chapter">
+            <group delimiter=" ">
+              <text term="in" suffix=":"/>
+              <names variable="editor">
+                <name delimiter=", "/>
+              </names>
+              <text variable="container-title"/>
+              <group delimiter=", ">
+                <text variable="publisher"/>
+                <text variable="publisher-place"/>
+                <date variable="issued">
+                  <date-part name="year"/>
+                </date>
+              </group>
+              <text variable="page" prefix="pp "/>
+            </group>
+          </else-if>
+
+          <else-if type="paper-conference">
+            <group delimiter=" ">
+              <text variable="container-title"/>
+              <group delimiter=";">
+                <date variable="issued">
+                  <date-part name="year"/>
+                </date>
+                <text variable="page"/>
+              </group>
+              <text value="abstract" prefix=" (" suffix=")"/>
+            </group>
+          </else-if>
+
+          <else-if type="letter">
+            <group delimiter=" ">
+              <text variable="container-title"/>
+              <group delimiter=", ">
+                <date variable="issued">
+                  <date-part name="year"/>
+                </date>
+                <text variable="page"/>
+              </group>
+              <text value="letter" prefix=" [" suffix="]"/>
+            </group>
+          </else-if>
+
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+
+</style>
